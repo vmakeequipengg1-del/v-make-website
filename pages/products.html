@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products | V-Make Equipengg</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-logo">
+        <span class="brand">V-Make Equipengg</span>
+        <span class="tagline">Industrial Machinery Manufacturers</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="nav-cta"><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="section-label">What We Make</p>
+      <h1 class="section-title" style="color:#fff;">Our Product Range</h1>
+      <p class="page-hero-sub">Industrial grinding, dispersion, blending and mixing machinery — built for performance and durability.</p>
+    </div>
+  </section>
+
+  <section class="products-body">
+    <div class="container">
+
+      <div class="category-tabs">
+        <button class="cat-tab active" data-filter="all">All Products</button>
+        <button class="cat-tab" data-filter="mills">Mills</button>
+        <button class="cat-tab" data-filter="mixers">Mixers &amp; Dissolvers</button>
+        <button class="cat-tab" data-filter="vessels">Vessels &amp; Tanks</button>
+        <button class="cat-tab" data-filter="blenders">Blenders</button>
+        <button class="cat-tab" data-filter="other">Other</button>
+      </div>
+
+      <div class="products-grid-full" id="productsGrid">
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">⚙️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Sand Mill</h3>
+              <p class="prod-short">Vertical, open type for continuous production</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔩</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Bead Mill</h3>
+              <p class="prod-short">Vertical, Batch Type</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔧</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Horizontal Bead Mill</h3>
+              <p class="prod-short">For continuous production</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">💎</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Pearl Mill</h3>
+              <p class="prod-short">Vertical, close type for continuous production</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">🏭</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Attritor Mill</h3>
+              <p class="prod-short">High-energy attrition milling</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">🧺</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Basket Mill</h3>
+              <p class="prod-short">Batch-wise dispersion and grinding</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">⚫</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Ball Mill</h3>
+              <p class="prod-short">Grinding via rotating cylinder with balls</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mills">
+          <div class="prod-card-top">
+            <div class="prod-icon">⚗️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mill</span>
+              <h3>Co-Mill</h3>
+              <p class="prod-short">Bench type, Vertical type, Mobile type</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mixers">
+          <div class="prod-card-top">
+            <div class="prod-icon">🌀</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mixer</span>
+              <h3>High Speed Dissolver / Disperser</h3>
+              <p class="prod-short">HSD — for pre-mixing and dispersion</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mixers">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔄</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mixer</span>
+              <h3>Twin Shaft Mixer</h3>
+              <p class="prod-short">Dual Shaft Mixer for high-viscosity blending</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mixers">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔃</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mixer</span>
+              <h3>Triple Shaft Mixer</h3>
+              <p class="prod-short">Three-shaft mixing for complex formulations</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="mixers">
+          <div class="prod-card-top">
+            <div class="prod-icon">🌊</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Mixer</span>
+              <h3>Stirrer / Homogenizer</h3>
+              <p class="prod-short">Cowles blade, Propeller, Impeller, Paddle — Tank, Hanging, Wall, Mobile types</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="vessels">
+          <div class="prod-card-top">
+            <div class="prod-icon">🏗️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Vessel</span>
+              <h3>Manufacturing Vessel</h3>
+              <p class="prod-short">Custom-built for industrial manufacturing processes</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="vessels">
+          <div class="prod-card-top">
+            <div class="prod-icon">🛢️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Vessel</span>
+              <h3>Storage Vessel &amp; Tank</h3>
+              <p class="prod-short">SS storage vessels and tanks of all capacities</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="vessels">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔥</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Vessel</span>
+              <h3>Wax Melting Vessel</h3>
+              <p class="prod-short">Jacketed vessels for wax melting applications</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="vessels">
+          <div class="prod-card-top">
+            <div class="prod-icon">🫙</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Vessel</span>
+              <h3>Paste Preparation Kettle</h3>
+              <p class="prod-short">Kettles designed for paste and cream manufacturing</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="blenders">
+          <div class="prod-card-top">
+            <div class="prod-icon">🎀</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Blender</span>
+              <h3>Ribbon Blender</h3>
+              <p class="prod-short">Horizontal ribbon agitator for dry powder blending</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="blenders">
+          <div class="prod-card-top">
+            <div class="prod-icon">〰️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Blender</span>
+              <h3>Sigma Kneader</h3>
+              <p class="prod-short">Heavy-duty kneading for high-viscosity materials</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="blenders">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔵</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Blender</span>
+              <h3>Double Cone Blender</h3>
+              <p class="prod-short">Gentle tumbling blender for dry powders and granules</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="blenders">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔷</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Blender</span>
+              <h3>Octagonal Blender</h3>
+              <p class="prod-short">Eight-sided blending drum for uniform mixing</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="blenders">
+          <div class="prod-card-top">
+            <div class="prod-icon">🔶</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Blender</span>
+              <h3>Conta Blender</h3>
+              <p class="prod-short">IBC blender for contained powder processing</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="blenders">
+          <div class="prod-card-top">
+            <div class="prod-icon">✌️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Blender</span>
+              <h3>V-Blender</h3>
+              <p class="prod-short">V-shaped tumble blender for free-flowing materials</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="other">
+          <div class="prod-card-top">
+            <div class="prod-icon">⚡</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Other</span>
+              <h3>Multi Mill</h3>
+              <p class="prod-short">Multi-purpose impact mill for size reduction</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="other">
+          <div class="prod-card-top">
+            <div class="prod-icon">📳</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Other</span>
+              <h3>Vibro Sifter</h3>
+              <p class="prod-short">Vibratory sieving machine for separation and grading</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="other">
+          <div class="prod-card-top">
+            <div class="prod-icon">📦</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Other</span>
+              <h3>IPC Bin</h3>
+              <p class="prod-short">In-Process Control bins for pharmaceutical manufacturing</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
+        </div>
+
+        <div class="prod-card" data-category="other">
+          <div class="prod-card-top">
+            <div class="prod-icon">🛠️</div>
+            <div class="prod-info">
+              <span class="prod-cat-badge">Custom</span>
+              <h3>Custom / As Per Requirement</h3>
+              <p class="prod-short">Any machine built to your exact specifications</p>
+            </div>
+          </div>
+          <button class="details-toggle" onclick="toggleDetails(this)">View Details <span class="arrow">▼</span></button>
+          <div class="prod-details"><p>We design and manufacture custom machinery tailored to your specific process, capacity, and material requirements. Contact us to discuss your needs.</p><a href="contact.html" class="btn btn-primary btn-sm">Talk to Us</a></div>
+        </div>
+
+      </div>
+
+      <div class="products-bottom-cta">
+        <p>Need something not listed? We build custom machinery for any process requirement.</p>
+        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="footer-col">
+        <span class="footer-brand-name">V-Make Equipengg</span>
+        <p>Precision industrial machinery manufactured in Mumbai, India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Dhiren Panchal (Proprietor)</p>
+        <p>44, Ankur Apartment, Linking Road,<br/>Dahisar East, Mumbai – 400068</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>GST: 27AVYPP9227B1Z0 &nbsp;|&nbsp; UDYAM: UDYAM-MH-18-0187292 &nbsp;|&nbsp; IEC: AVYPP9227B</p>
+        <p>© 2025 V-Make Equipengg. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
