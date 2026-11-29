@@ -42,3 +42,35 @@ catTabs.forEach(tab => {
     });
   });
 });
+// Product popup
+const prodModal = document.getElementById('prodModal');
+
+window.toggleDetails = function (btn) {
+  if (!prodModal) return;
+  const card = btn.closest('.prod-card');
+  const title = card.querySelector('h3').textContent;
+  const img = card.dataset.image;
+
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBadge').textContent = card.querySelector('.prod-cat-badge').textContent;
+  document.getElementById('modalShort').textContent = card.querySelector('.prod-short').textContent;
+  document.getElementById('modalDetails').innerHTML = card.querySelector('.prod-details').innerHTML;
+  document.getElementById('modalMedia').innerHTML = img
+    ? '<img src="' + img + '" alt="' + title + '">'
+    : '<div class="modal-noimg">Photo coming soon</div>';
+
+  prodModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+};
+
+function closeProdModal() {
+  if (!prodModal) return;
+  prodModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if (prodModal) {
+  document.getElementById('modalClose').addEventListener('click', closeProdModal);
+  prodModal.addEventListener('click', (e) => { if (e.target === prodModal) closeProdModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProdModal(); });
+}

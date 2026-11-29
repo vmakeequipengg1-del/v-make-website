@@ -84,9 +84,9 @@
           <div class="prod-details"><p>Details coming soon. Contact us for specifications and pricing.</p><a href="contact.html" class="btn btn-primary btn-sm">Request Quote</a></div>
         </div>
 
-        <div class="prod-card" data-category="mills">
+        <div class="prod-card" data-category="mills" data-image="../assets/images/horizontal-bead-mill.jpeg">
           <div class="prod-card-top">
-            <div class="prod-icon">🔧</div>
+            <div class="prod-icon has-img"><img src="../assets/images/horizontal-bead-mill.jpeg" alt="Horizontal Bead Mill" /></div>
             <div class="prod-info">
               <span class="prod-cat-badge">Mill</span>
               <h3>Horizontal Bead Mill</h3>
@@ -433,6 +433,19 @@
       </div>
     </div>
   </footer>
+
+  <div class="modal" id="prodModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <span class="prod-cat-badge" id="modalBadge"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-short" id="modalShort"></p>
+        <div id="modalDetails"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="../js/script.js"></script>
 </body>
