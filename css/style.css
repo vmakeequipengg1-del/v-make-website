@@ -552,3 +552,11 @@ a { text-decoration: none; color: inherit; }
 .prod-card.search-hidden { display: none; }
 .no-results { display: none; text-align: center; padding: 40px 20px; font-size: 15px; color: var(--gray); }
 .no-results a { color: var(--accent); font-weight: 600; }
+
+/* FLOATING WHATSAPP BUTTON */
+.wa-float { position: fixed; right: 22px; bottom: 22px; width: 60px; height: 60px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.28); z-index: 900; transition: transform 0.2s, background 0.2s; }
+.wa-float:hover { background: #1ebe5d; transform: scale(1.08); }
+
+@media (max-width: 600px) {
+  .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+}

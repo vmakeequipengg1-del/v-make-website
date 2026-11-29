@@ -135,3 +135,21 @@ if (prodSearch) {
     noResults.style.display = shown ? 'none' : 'block';
   });
 }
+
+// Request Quote -> WhatsApp with machine name
+(function () {
+  const prevToggle = window.toggleDetails;
+  if (!prevToggle) return;
+  window.toggleDetails = function (btn) {
+    prevToggle(btn);
+    const card = btn.closest('.prod-card');
+    const link = document.querySelector('#modalDetails a.btn');
+    if (!card || !link) return;
+    const title = card.querySelector('h3').textContent.trim();
+    const msg = 'Hello V-Make Equipengg, I would like a quote for ' + title + '. Please share details and pricing.';
+    link.href = 'https://wa.me/918169291550?text=' + encodeURIComponent(msg);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Request Quote on WhatsApp';
+  };
+})();
