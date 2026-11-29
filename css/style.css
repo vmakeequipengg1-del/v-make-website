@@ -460,3 +460,38 @@ a { text-decoration: none; color: inherit; }
   .values-grid { grid-template-columns: 1fr; }
   .site-footer-inner { grid-template-columns: 1fr; gap: 36px; }
 }
+/* NAVBAR LOGO */
+.navbar-logo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 3px;
+  align-items: center;
+  align-content: center;
+}
+
+.navbar-logo-img {
+  grid-row: 1 / span 2;
+  height: 48px;
+  width: 48px;
+}
+
+/* LOGO */
+.navbar-logo-img {
+  height: 50px;
+  width: 50px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.footer-logo-img {
+  height: 72px;
+  width: 72px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
