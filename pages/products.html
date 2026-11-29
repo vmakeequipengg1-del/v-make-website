@@ -47,6 +47,11 @@
   <section class="products-body">
     <div class="container">
 
+      <div class="prod-search">
+        <input type="search" id="prodSearch" placeholder="Search machines (e.g. bead mill, blender, tank)..." autocomplete="off" />
+      </div>
+
+
       <div class="category-tabs">
         <button class="cat-tab active" data-filter="all">All Products</button>
         <button class="cat-tab" data-filter="mills">Mills</button>
@@ -456,6 +461,9 @@
         </div>
 
       </div>
+
+      <p class="no-results" id="noResults">No machines found. Try a different word, or <a href="contact.html">contact us</a> for a custom machine.</p>
+
 
       <div class="products-bottom-cta">
         <p>Need something not listed? We build custom machinery for any process requirement.</p>

@@ -110,3 +110,28 @@ window.toggleDetails = function (btn) {
   prodModal.classList.add('open');
   document.body.style.overflow = 'hidden';
 };
+
+// Product search
+const prodSearch = document.getElementById('prodSearch');
+if (prodSearch) {
+  const noResults = document.getElementById('noResults');
+  const allTab = document.querySelector('.cat-tab[data-filter="all"]');
+
+  prodSearch.addEventListener('input', function () {
+    const q = prodSearch.value.trim().toLowerCase();
+    if (q && allTab && !allTab.classList.contains('active')) allTab.click();
+
+    let shown = 0;
+    document.querySelectorAll('.prod-card').forEach(function (card) {
+      const text = (
+        card.querySelector('h3').textContent + ' ' +
+        card.querySelector('.prod-short').textContent + ' ' +
+        card.querySelector('.prod-cat-badge').textContent
+      ).toLowerCase();
+      const match = !q || text.indexOf(q) !== -1;
+      card.classList.toggle('search-hidden', !match);
+      if (match) shown++;
+    });
+    noResults.style.display = shown ? 'none' : 'block';
+  });
+}
