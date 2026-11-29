@@ -495,3 +495,23 @@ a { text-decoration: none; color: inherit; }
   padding: 3px;
   margin-bottom: 12px;
 }
+
+/* LOGO */
+.navbar-logo-img {
+  height: 50px;
+  width: 50px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.footer-logo-img {
+  height: 72px;
+  width: 72px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
