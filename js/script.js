@@ -74,3 +74,39 @@ if (prodModal) {
   prodModal.addEventListener('click', (e) => { if (e.target === prodModal) closeProdModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProdModal(); });
 }
+
+// Product popup with photo gallery (replaces the single-photo version above)
+window.toggleDetails = function (btn) {
+  if (!prodModal) return;
+  const card = btn.closest('.prod-card');
+  const title = card.querySelector('h3').textContent;
+  const imgs = (card.dataset.images || card.dataset.image || '').split(',').filter(Boolean);
+
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBadge').textContent = card.querySelector('.prod-cat-badge').textContent;
+  document.getElementById('modalShort').textContent = card.querySelector('.prod-short').textContent;
+  document.getElementById('modalDetails').innerHTML = card.querySelector('.prod-details').innerHTML;
+
+  const media = document.getElementById('modalMedia');
+  if (imgs.length) {
+    let html = '<img class="modal-main" src="' + imgs[0] + '" alt="' + title + '">';
+    if (imgs.length > 1) {
+      html += '<div class="modal-thumbs">' + imgs.map(function (s, i) {
+        return '<img src="' + s + '" class="' + (i === 0 ? 'active' : '') + '" alt="' + title + ' view ' + (i + 1) + '">';
+      }).join('') + '</div>';
+    }
+    media.innerHTML = html;
+    media.querySelectorAll('.modal-thumbs img').forEach(function (t) {
+      t.addEventListener('click', function () {
+        media.querySelector('.modal-main').src = t.getAttribute('src');
+        media.querySelectorAll('.modal-thumbs img').forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+      });
+    });
+  } else {
+    media.innerHTML = '<div class="modal-noimg">Photo coming soon</div>';
+  }
+
+  prodModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+};

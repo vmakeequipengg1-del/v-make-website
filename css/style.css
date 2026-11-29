@@ -537,3 +537,10 @@ a { text-decoration: none; color: inherit; }
   .modal-box { grid-template-columns: 1fr; }
   .modal-body { padding: 28px 22px; }
 }
+
+/* POPUP GALLERY */
+.modal-media { flex-direction: column; justify-content: center; gap: 12px; padding: 12px; }
+.modal-media .modal-main { width: 100%; height: auto; max-height: 62vh; object-fit: contain; }
+.modal-thumbs { display: flex; gap: 10px; justify-content: center; }
+.modal-thumbs img { width: 72px; height: 72px; object-fit: cover; background: #fff; border: 2px solid var(--border); border-radius: 4px; cursor: pointer; }
+.modal-thumbs img.active { border-color: var(--accent); }
