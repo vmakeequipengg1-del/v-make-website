@@ -198,3 +198,82 @@ if (prodSearch) {
   go(0);
   start();
 })();
+
+// Shareable machine links
+(function () {
+  const modal = document.getElementById('prodModal');
+  const cards = document.querySelectorAll('.prod-card');
+  if (!modal || !cards.length) return;
+
+  // Give every machine an id made from its name (e.g. "Vertical Sand Mill" -> vertical-sand-mill)
+  const used = {};
+  cards.forEach(function (card) {
+    let slug = card.querySelector('h3').textContent.toLowerCase()
+      .replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (used[slug]) { used[slug]++; slug += '-' + used[slug]; } else { used[slug] = 1; }
+    card.id = slug;
+  });
+
+  function machineUrl(card) {
+    return location.origin + location.pathname + '#' + card.id;
+  }
+
+  function addShareRow(card) {
+    let row = document.getElementById('modalShare');
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'modalShare';
+      row.className = 'modal-share';
+      document.getElementById('modalDetails').insertAdjacentElement('afterend', row);
+    }
+    const title = card.querySelector('h3').textContent.trim();
+    const url = machineUrl(card);
+    const waText = 'Check out the ' + title + ' by V-Make Equipengg: ' + url;
+    row.innerHTML =
+      '<button type="button" class="btn btn-outline-dark btn-sm" id="copyLinkBtn">Copy Link</button>' +
+      '<a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' +
+      encodeURIComponent(waText) + '">Share on WhatsApp</a>';
+
+    document.getElementById('copyLinkBtn').addEventListener('click', function () {
+      const btn = this;
+      function done() {
+        btn.textContent = 'Link Copied \u2713';
+        setTimeout(function () { btn.textContent = 'Copy Link'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+      } else {
+        window.prompt('Copy this link:', url);
+      }
+    });
+  }
+
+  // When a machine opens: show its link in the address bar and add the share buttons
+  const prevToggle = window.toggleDetails;
+  window.toggleDetails = function (btn) {
+    prevToggle(btn);
+    const card = btn.closest('.prod-card');
+    history.replaceState(null, '', '#' + card.id);
+    addShareRow(card);
+  };
+
+  // When the popup closes: remove the machine from the address bar
+  new MutationObserver(function () {
+    if (!modal.classList.contains('open') && location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+  // Open the machine named in the link
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const card = document.getElementById(id);
+    if (card && card.classList.contains('prod-card')) {
+      card.scrollIntoView({ block: 'center' });
+      window.toggleDetails(card.querySelector('.details-toggle'));
+    }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();

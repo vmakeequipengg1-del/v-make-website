@@ -591,3 +591,6 @@ a { text-decoration: none; color: inherit; }
   .fs-prev { left: 10px; }
   .fs-next { right: 10px; }
 }
+
+/* SHARE ROW IN POPUP */
+.modal-share { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
