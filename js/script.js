@@ -277,3 +277,14 @@ if (prodSearch) {
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
 })();
+
+// Featured slides: clicking the photo or name opens that machine's popup on the Products page
+document.querySelectorAll('.fs-slide').forEach(function (slide) {
+  const link = slide.querySelector('.fs-actions a');
+  if (!link) return;
+  [slide.querySelector('.fs-media'), slide.querySelector('h3')].forEach(function (el) {
+    if (!el) return;
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function () { window.location.href = link.getAttribute('href'); });
+  });
+});
