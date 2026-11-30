@@ -560,3 +560,34 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 600px) {
   .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
 }
+
+/* FEATURED PRODUCTS SLIDER */
+.featured-slider { padding: 100px 0 90px; background: var(--light); }
+.featured-slider .section-title { margin-bottom: 40px; }
+.fs-wrap { position: relative; overflow: hidden; border-radius: 6px; background: var(--primary); box-shadow: 0 14px 40px rgba(0,0,0,0.14); }
+.fs-track { display: flex; transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.fs-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1.1fr 1fr; min-height: 480px; }
+.fs-media { background: #fff; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.fs-media img { width: 100%; height: 432px; object-fit: contain; display: block; }
+.fs-info { background: var(--primary); padding: 56px 64px 56px 52px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.fs-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); background: rgba(232,124,46,0.14); padding: 4px 10px; border-radius: 2px; }
+.fs-info h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); color: #fff; line-height: 1; margin: 16px 0 16px; }
+.fs-info p { color: rgba(255,255,255,0.65); font-size: 16px; line-height: 1.7; margin-bottom: 30px; max-width: 380px; }
+.fs-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: none; border-radius: 50%; background: var(--accent); color: #fff; font-size: 28px; line-height: 1; padding-bottom: 4px; cursor: pointer; z-index: 2; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.25); transition: background 0.2s; }
+.fs-arrow:hover { background: var(--accent-dark); }
+.fs-prev { left: 16px; }
+.fs-next { right: 16px; }
+.fs-dots { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+.fs-dots button { width: 10px; height: 10px; padding: 0; border: none; border-radius: 5px; background: #cfcfc6; cursor: pointer; transition: all 0.25s; }
+.fs-dots button.active { width: 30px; background: var(--accent); }
+.fs-cta { text-align: center; margin-top: 36px; }
+
+@media (max-width: 768px) {
+  .featured-slider { padding: 70px 0 70px; }
+  .fs-slide { grid-template-columns: 1fr; min-height: 0; }
+  .fs-media img { height: 280px; }
+  .fs-info { padding: 32px 24px 36px; }
+  .fs-arrow { top: 160px; width: 40px; height: 40px; font-size: 24px; }
+  .fs-prev { left: 10px; }
+  .fs-next { right: 10px; }
+}

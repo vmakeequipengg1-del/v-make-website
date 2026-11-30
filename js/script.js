@@ -153,3 +153,48 @@ if (prodSearch) {
     link.textContent = 'Request Quote on WhatsApp';
   };
 })();
+
+// Featured products slider (home page)
+(function () {
+  const slider = document.getElementById('featuredSlider');
+  if (!slider) return;
+  const track = slider.querySelector('.fs-track');
+  const slides = slider.querySelectorAll('.fs-slide');
+  const dotsWrap = document.getElementById('fsDots');
+  let index = 0, timer = null, startX = 0;
+
+  slides.forEach(function (_, i) {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Go to machine ' + (i + 1));
+    d.addEventListener('click', function () { go(i); start(); });
+    dotsWrap.appendChild(d);
+  });
+  const dots = dotsWrap.querySelectorAll('button');
+
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    dots.forEach(function (d, n) { d.classList.toggle('active', n === index); });
+  }
+  function stop() { clearInterval(timer); }
+  function start() {
+    stop();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(function () { go(index + 1); }, 5000);
+  }
+
+  slider.querySelector('.fs-prev').addEventListener('click', function () { go(index - 1); start(); });
+  slider.querySelector('.fs-next').addEventListener('click', function () { go(index + 1); start(); });
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+  slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+  slider.addEventListener('touchend', function (e) {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    start();
+  });
+
+  go(0);
+  start();
+})();
