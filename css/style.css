@@ -625,3 +625,9 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 768px) {
   .hero-bg-overlay { background: rgba(14,18,42,0.80); }
 }
+
+/* EMAIL */
+.cta-email { display: block; font-size: 17px; font-weight: 600; color: var(--primary); line-height: 1.9; overflow-wrap: anywhere; }
+.cta-email:hover { color: var(--accent); }
+.cta-email-block .cta-call-top { margin-bottom: 18px; }
+.footer-col a.footer-email { overflow-wrap: anywhere; }
