@@ -5,12 +5,13 @@ const say = t => { $('msg').textContent = t; scrollTo(0, 0); };
 let role, tab, products = [], editing, images = [], files = [];
 $('category').innerHTML = Object.entries(CATS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
-function view(id) { ['listView', 'form', 'content'].forEach(v => $(v).hidden = v !== id); }
+function view(id) { ['listView', 'form', 'content', 'managers'].forEach(v => $(v).hidden = v !== id); }
 
 async function open(name) {
   tab = name;
   say('');
   document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  if (name === 'managers') { view('managers'); return import('./managers.js').then(m => m.load()); }
   if (name === 'products') { view('listView'); return load(); }
   const { data, error } = await db.from('site_content').select('*');
   if (error) return say(error.message);
@@ -120,10 +121,15 @@ $('import').onclick = async () => {
   load();
 };
 
-$('logout').onclick = async () => { await db.auth.signOut(); location.replace('/login'); };
+$('logout').onclick = async () => { await db.rpc('release_login'); await db.auth.signOut({ scope: 'local' }); location.replace('/login'); };
 
 const { data: { session } } = await db.auth.getSession();
 role = session && (await db.from('profiles').select('role').single()).data?.role;
+if (role && !(await db.rpc('ping_login')).data) { await db.auth.signOut({ scope: 'local' }); role = null; }
+setInterval(async () => {
+  const { data, error } = await db.rpc('ping_login');
+  if (!error && !data) { await db.auth.signOut({ scope: 'local' }); location.replace('/login'); }
+}, 30000);
 if (!role) location.replace('/login');
 else {
   $('panel').hidden = false;
@@ -135,7 +141,7 @@ else {
 let note = '';
 window.addEventListener('popstate', async () => {
   const h = location.hash.slice(1);
-  await open(role === 'admin' && FIELDS[h] ? h : 'products');
+  await open(role === 'admin' && (FIELDS[h] || h === 'managers') ? h : 'products');
   if (note) say(note);
   note = '';
 });

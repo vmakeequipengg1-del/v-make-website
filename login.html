@@ -26,10 +26,10 @@ const msg = document.getElementById('msg');
 async function enter() {
   const { data: { session } } = await db.auth.getSession();
   if (!session) return;
-  const { data } = await db.from('profiles').select('role').single();
+  const { data } = await db.rpc('claim_login');
   if (data) return location.replace('/admin');
-  await db.auth.signOut();
-  msg.textContent = 'This account has no access.';
+  await db.auth.signOut({ scope: 'local' });
+  msg.textContent = 'Someone else is using the dashboard, or this account has no access. Try again in 3 minutes.';
 }
 document.getElementById('login').onsubmit = async e => {
   e.preventDefault();

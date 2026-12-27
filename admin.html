@@ -4,7 +4,7 @@
 <body><div id="panel" hidden>
 <header class="top"><strong>V-Make Dashboard</strong><span><span id="who"></span> <button id="logout" class="btn btn-outline btn-sm">Log out</button></span></header>
 <div class="layout">
-<nav class="side"><button data-tab="products">Products</button><button data-tab="contact">Contact Info</button><button data-tab="about">About Us</button></nav>
+<nav class="side"><button data-tab="products">Products</button><button data-tab="contact">Contact Info</button><button data-tab="about">About Us</button><button data-tab="managers">Managers</button></nav>
 <main class="box"><p id="msg"></p>
 <div id="listView" class="card"><button id="add" class="btn btn-primary">+ Add product</button> <button id="import" class="btn btn-outline-dark" hidden>Import website products</button><input id="search" type="search" placeholder="Search products"><div id="list"></div></div>
 <form id="form" class="card" hidden><h2 id="formTitle"></h2>
@@ -14,6 +14,6 @@
 <p>Photos (first one is the main photo)</p><div id="thumbs" class="thumbs"></div>
 <input id="photos" type="file" accept="image/*" multiple>
 <button class="btn btn-primary" id="save">Save</button> <button type="button" id="back" class="btn btn-outline-dark">Back</button></form>
-<form id="content" class="card" hidden></form>
+<form id="content" class="card" hidden></form><div id="managers" class="card" hidden></div>
 </main></div></div>
 <script type="module" src="/js/admin.js"></script></body></html>
