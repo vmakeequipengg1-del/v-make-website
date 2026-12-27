@@ -288,3 +288,19 @@ document.querySelectorAll('.fs-slide').forEach(function (slide) {
     el.addEventListener('click', function () { window.location.href = link.getAttribute('href'); });
   });
 });
+
+// Back button closes the product popup instead of leaving the page
+(function () {
+  const modal = document.getElementById('prodModal');
+  if (!modal) return;
+  let pushed = false;
+  const prev = window.toggleDetails;
+  window.toggleDetails = function (btn) {
+    if (!modal.classList.contains('open')) { history.pushState(null, '', location.pathname); pushed = true; }
+    prev(btn);
+  };
+  new MutationObserver(function () {
+    if (pushed && !modal.classList.contains('open')) { pushed = false; history.back(); }
+  }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('popstate', function () { pushed = false; closeProdModal(); });
+})();

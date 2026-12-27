@@ -47,12 +47,13 @@ function edit(p) {
   files = [];
   thumbs();
   say('');
+  history.pushState(null, '', '#edit');
   view('form');
 }
 
-document.querySelector('.side').onclick = e => e.target.dataset.tab && open(e.target.dataset.tab);
+document.querySelector('.side').onclick = e => { const t = e.target.dataset.tab; if (t) { history.pushState(null, '', '#' + t); open(t); } };
 $('add').onclick = () => edit();
-$('back').onclick = () => open('products');
+$('back').onclick = () => history.back();
 $('photos').onchange = () => { files.push(...$('photos').files); $('photos').value = ''; thumbs(); };
 $('thumbs').onclick = e => {
   const { i } = e.target.dataset;
@@ -90,8 +91,8 @@ $('form').onsubmit = async e => {
     const row = { name, slug, images: urls, category: $('category').value, short_description: $('short').value, details: $('details').value, hidden: !$('visible').checked };
     const { error } = await (editing ? db.from('products').update(row).eq('id', editing.id) : db.from('products').insert(row));
     if (error) throw error;
-    await open('products');
-    say('Saved');
+    note = 'Saved';
+    history.back();
   } catch (err) { say(err.message); }
   $('save').disabled = false;
 };
@@ -130,3 +131,11 @@ else {
   if (role !== 'admin') document.querySelectorAll('[data-tab]:not([data-tab="products"])').forEach(b => b.remove());
   open('products');
 }
+
+let note = '';
+window.addEventListener('popstate', async () => {
+  const h = location.hash.slice(1);
+  await open(role === 'admin' && FIELDS[h] ? h : 'products');
+  if (note) say(note);
+  note = '';
+});
