@@ -1,17 +1,22 @@
 import { db, CATS, esc, slugify } from './db.js';
+import { FIELDS } from './fields.js';
 const $ = id => document.getElementById(id);
-const say = t => { $('msg').textContent = t; if (t) scrollTo(0, 0); };
-let role, products = [], editing = null;
-
+const say = t => { $('msg').textContent = t; scrollTo(0, 0); };
+let role, tab, products = [], editing, images = [], files = [];
 $('category').innerHTML = Object.entries(CATS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
-async function start() {
-  const { data: { session } } = await db.auth.getSession();
-  role = session && (await db.from('profiles').select('role').single()).data?.role;
-  if (!role) return location.replace('/login');
-  $('panel').hidden = false;
-  $('who').textContent = `${session.user.email} (${role})`;
-  await load();
+function view(id) { ['listView', 'form', 'content'].forEach(v => $(v).hidden = v !== id); }
+
+async function open(name) {
+  tab = name;
+  say('');
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  if (name === 'products') { view('listView'); return load(); }
+  const { data, error } = await db.from('site_content').select('*');
+  if (error) return say(error.message);
+  const saved = Object.fromEntries(data.map(r => [r.key, r.value]));
+  $('content').innerHTML = FIELDS[name].map(([k, label, def]) => `<label>${label}<textarea name="${k}" rows="${name === 'about' ? 4 : 1}" required>${esc(saved[k] || def)}</textarea></label>`).join('') + '<button class="btn btn-primary">Save changes</button>';
+  view('content');
 }
 
 async function load() {
@@ -19,35 +24,52 @@ async function load() {
   if (error) return say(error.message);
   products = data;
   $('import').hidden = !(role === 'admin' && !data.length);
-  $('list').innerHTML = `<h2>${data.length} products</h2>` + data.map(p => `<div class="row">
-    <img src="${esc(p.images[0] || '/assets/images/logo.jpeg')}" alt=""><span>${esc(p.name)}${p.hidden ? ' (hidden)' : ''}</span>
+  $('list').innerHTML = data.map(p => `<div class="row"><img src="${esc(p.images[0] || '/assets/images/logo.jpeg')}" alt=""><span><b>${esc(p.name)}</b><br>${CATS[p.category] || 'Other'}${p.hidden ? ' · hidden' : ''}</span>
     <button class="btn btn-outline-dark btn-sm" data-act="edit" data-id="${p.id}">Edit</button>
-    <button class="btn btn-outline-dark btn-sm" data-act="hide" data-id="${p.id}">${p.hidden ? 'Show' : 'Hide'}</button>
-    ${role === 'admin' ? `<button class="btn btn-outline-dark btn-sm" data-act="delete" data-id="${p.id}">Delete</button>` : ''}
-  </div>`).join('');
+    ${role === 'admin' ? `<button class="btn btn-outline-dark btn-sm" data-act="delete" data-id="${p.id}">Delete</button>` : ''}</div>`).join('');
 }
 
-$('logout').onclick = async () => { await db.auth.signOut(); location.replace('/login'); };
-$('form').onreset = () => { editing = null; $('formTitle').textContent = 'Add product'; };
+function thumbs() {
+  const all = [...images, ...files.map(f => URL.createObjectURL(f))];
+  $('thumbs').innerHTML = all.map((src, i) => `<div><a href="${esc(src)}" target="_blank"><img src="${esc(src)}" alt="Photo ${i + 1}"></a><button type="button" data-i="${i}">✕</button></div>`).join('') || 'No photos yet';
+}
+
+function edit(p) {
+  editing = p;
+  $('form').reset();
+  $('formTitle').textContent = p ? 'Edit product' : 'Add product';
+  $('name').value = p?.name || '';
+  $('category').value = p?.category || 'mills';
+  $('short').value = p?.short_description || '';
+  $('details').value = p?.details || '';
+  $('visible').checked = !p?.hidden;
+  images = [...(p?.images || [])];
+  files = [];
+  thumbs();
+  say('');
+  view('form');
+}
+
+document.querySelector('.side').onclick = e => e.target.dataset.tab && open(e.target.dataset.tab);
+$('add').onclick = () => edit();
+$('back').onclick = () => open('products');
+$('photos').onchange = () => { files.push(...$('photos').files); $('photos').value = ''; thumbs(); };
+$('thumbs').onclick = e => {
+  const { i } = e.target.dataset;
+  if (i === undefined) return;
+  if (i < images.length) images.splice(i, 1); else files.splice(i - images.length, 1);
+  thumbs();
+};
+$('search').oninput = () => document.querySelectorAll('.row').forEach(r => r.hidden = !r.textContent.toLowerCase().includes($('search').value.toLowerCase()));
 
 $('list').onclick = async e => {
   const { act, id } = e.target.dataset;
   const p = products.find(x => x.id == id);
   if (!p) return;
-  if (act === 'edit') {
-    editing = p;
-    $('formTitle').textContent = 'Edit: ' + p.name;
-    $('name').value = p.name;
-    $('category').value = p.category;
-    $('short').value = p.short_description || '';
-    $('details').value = p.details || '';
-    $('photos').value = '';
-    return $('form').scrollIntoView();
-  }
-  if (act === 'delete' && !confirm(`Delete "${p.name}" permanently?`)) return;
-  const q = act === 'delete' ? db.from('products').delete() : db.from('products').update({ hidden: !p.hidden });
-  const { error } = await q.eq('id', p.id);
-  say(error ? error.message : 'Done');
+  if (act === 'edit') return edit(p);
+  if (!confirm(`Delete "${p.name}" permanently?`)) return;
+  const { error } = await db.from('products').delete().eq('id', p.id);
+  say(error ? error.message : 'Deleted');
   load();
 };
 
@@ -58,25 +80,27 @@ $('form').onsubmit = async e => {
     const name = $('name').value.trim();
     let slug = editing?.name === name ? editing.slug : slugify(name) || 'product';
     if (products.some(p => p.slug === slug && p.id !== editing?.id)) slug += '-' + Date.now();
-    const row = { name, slug, category: $('category').value, short_description: $('short').value, details: $('details').value };
-    const urls = [];
-    for (const file of $('photos').files) {
+    const urls = [...images];
+    for (const file of files) {
       const path = `${crypto.randomUUID()}.${file.name.split('.').pop().toLowerCase()}`;
       const { error } = await db.storage.from('product-images').upload(path, file);
       if (error) throw error;
       urls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl);
     }
-    if (urls.length) row.images = urls;
-    const q = editing ? db.from('products').update(row).eq('id', editing.id) : db.from('products').insert(row);
-    const { error } = await q;
+    const row = { name, slug, images: urls, category: $('category').value, short_description: $('short').value, details: $('details').value, hidden: !$('visible').checked };
+    const { error } = await (editing ? db.from('products').update(row).eq('id', editing.id) : db.from('products').insert(row));
     if (error) throw error;
-    $('form').reset();
+    await open('products');
     say('Saved');
-    load();
-  } catch (err) {
-    say(err.message);
-  }
+  } catch (err) { say(err.message); }
   $('save').disabled = false;
+};
+
+$('content').onsubmit = async e => {
+  e.preventDefault();
+  const rows = [...new FormData($('content'))].map(([key, value]) => ({ key, value: value.trim() }));
+  const { error } = await db.from('site_content').upsert(rows);
+  say(error ? error.message : 'Saved. Refresh the website to see it.');
 };
 
 $('import').onclick = async () => {
@@ -88,17 +112,21 @@ $('import').onclick = async () => {
     let slug = slugify(name);
     used[slug] = (used[slug] || 0) + 1;
     if (used[slug] > 1) slug += '-' + used[slug];
-    const images = (c.dataset.images || c.dataset.image || '').split(',').filter(Boolean).map(s => s.replace('..', ''));
-    return { name, slug, images, category: c.dataset.category, short_description: c.querySelector('.prod-short').textContent.trim() };
+    return { name, slug, category: c.dataset.category, short_description: c.querySelector('.prod-short').textContent.trim(), images: (c.dataset.images || c.dataset.image || '').split(',').filter(Boolean).map(s => s.replace('..', '')) };
   });
   const { error } = await db.from('products').insert(rows);
-  say(error ? error.message : `Imported ${rows.length} products`);
-  $('import').disabled = false;
+  say(error ? error.message : 'Imported');
   load();
 };
 
-start();
+$('logout').onclick = async () => { await db.auth.signOut(); location.replace('/login'); };
 
-$('search').oninput = () => document.querySelectorAll('.row').forEach(r => {
-  r.hidden = !r.textContent.toLowerCase().includes($('search').value.toLowerCase());
-});
+const { data: { session } } = await db.auth.getSession();
+role = session && (await db.from('profiles').select('role').single()).data?.role;
+if (!role) location.replace('/login');
+else {
+  $('panel').hidden = false;
+  $('who').textContent = `${session.user.email} (${role})`;
+  if (role !== 'admin') document.querySelectorAll('[data-tab]:not([data-tab="products"])').forEach(b => b.remove());
+  open('products');
+}

@@ -9,3 +9,12 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid
 .row img{width:48px;height:48px;object-fit:cover;border-radius:4px}
 .row span{flex:1;min-width:160px}
 [hidden]{display:none!important}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:90vh}
+nav.side{background:#fff;border-right:1px solid var(--border);padding:16px}
+nav.side button{display:block;width:100%;text-align:left;padding:12px;border:0;background:none;font:inherit;cursor:pointer;border-radius:6px}
+nav.side button.on{background:var(--accent);color:#fff}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.thumbs div{position:relative}
+.thumbs img{width:160px;height:160px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:6px}
+.thumbs button{position:absolute;top:4px;right:4px}
+@media(max-width:700px){.layout{display:block}nav.side{display:flex}}
