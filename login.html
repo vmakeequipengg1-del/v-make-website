@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>V-Make Login</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="box login"><div class="card">
+  <img src="/assets/images/logo.jpeg" alt="V-Make">
+  <h1>Staff Login</h1>
+  <p>For admin and manager</p>
+  <form id="login">
+    <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn btn-primary">Log in</button>
+  </form>
+  <p id="msg"></p>
+</div></div>
+<script type="module">
+import { db } from '/js/db.js';
+const msg = document.getElementById('msg');
+async function enter() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return;
+  const { data } = await db.from('profiles').select('role').single();
+  if (data) return location.replace('/admin');
+  await db.auth.signOut();
+  msg.textContent = 'This account has no access.';
+}
+document.getElementById('login').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: email.value, password: password.value });
+  if (error) msg.textContent = error.message;
+  else enter();
+};
+enter();
+</script>
+</body>
+</html>

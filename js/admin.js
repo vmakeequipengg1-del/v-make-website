@@ -7,11 +7,9 @@ $('category').innerHTML = Object.entries(CATS).map(([k, v]) => `<option value="$
 
 async function start() {
   const { data: { session } } = await db.auth.getSession();
-  role = null;
-  if (session) role = (await db.from('profiles').select('role').single()).data?.role;
-  $('login').hidden = !!role;
-  $('panel').hidden = !role;
-  if (!role) return;
+  role = session && (await db.from('profiles').select('role').single()).data?.role;
+  if (!role) return location.replace('/login');
+  $('panel').hidden = false;
   $('who').textContent = `${session.user.email} (${role})`;
   await load();
 }
@@ -22,20 +20,14 @@ async function load() {
   products = data;
   $('import').hidden = !(role === 'admin' && !data.length);
   $('list').innerHTML = `<h2>${data.length} products</h2>` + data.map(p => `<div class="row">
-    <span>${esc(p.name)}${p.hidden ? ' (hidden)' : ''}</span>
+    <img src="${esc(p.images[0] || '/assets/images/logo.jpeg')}" alt=""><span>${esc(p.name)}${p.hidden ? ' (hidden)' : ''}</span>
     <button class="btn btn-outline-dark btn-sm" data-act="edit" data-id="${p.id}">Edit</button>
     <button class="btn btn-outline-dark btn-sm" data-act="hide" data-id="${p.id}">${p.hidden ? 'Show' : 'Hide'}</button>
     ${role === 'admin' ? `<button class="btn btn-outline-dark btn-sm" data-act="delete" data-id="${p.id}">Delete</button>` : ''}
   </div>`).join('');
 }
 
-$('login').onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('password').value });
-  say(error ? error.message : '');
-  start();
-};
-$('logout').onclick = async () => { await db.auth.signOut(); start(); };
+$('logout').onclick = async () => { await db.auth.signOut(); location.replace('/login'); };
 $('form').onreset = () => { editing = null; $('formTitle').textContent = 'Add product'; };
 
 $('list').onclick = async e => {
@@ -106,3 +98,7 @@ $('import').onclick = async () => {
 };
 
 start();
+
+$('search').oninput = () => document.querySelectorAll('.row').forEach(r => {
+  r.hidden = !r.textContent.toLowerCase().includes($('search').value.toLowerCase());
+});
